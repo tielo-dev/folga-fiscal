@@ -224,27 +224,26 @@ export function Calculator() {
                   );
                 })}
               </div>
-              {yearLocked && (
-                <div className="bg-signal/15 px-4 py-3 text-sm text-ink ring-1 ring-signal/40">
-                  Cenários de {year} fazem parte do{" "}
-                  <strong>Folga Pro</strong>. Você ainda vê o resultado de 2027
-                  abaixo.{" "}
-                  <button
-                    type="button"
-                    className="underline underline-offset-2"
-                    onClick={() => setProUnlocked(true)}
-                  >
-                    Desbloquear Pro (demo)
-                  </button>{" "}
-                  ou{" "}
-                  <Link href="/precos" className="underline underline-offset-2">
-                    ver preços
-                  </Link>
-                  .
-                </div>
-              )}
             </div>
           </div>
+          {yearLocked && (
+            <div className="mt-4 bg-signal/15 px-4 py-3 text-sm text-ink ring-1 ring-signal/40">
+              Cenários de {year} fazem parte do <strong>Folga Pro</strong>. Você
+              ainda vê o resultado de 2027 ao lado.{" "}
+              <button
+                type="button"
+                className="underline underline-offset-2"
+                onClick={() => setProUnlocked(true)}
+              >
+                Desbloquear Pro (demo)
+              </button>{" "}
+              ou{" "}
+              <Link href="/precos" className="underline underline-offset-2">
+                ver preços
+              </Link>
+              .
+            </div>
+          )}
         </div>
 
         <div className="folga-rise flex flex-col gap-4">

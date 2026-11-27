@@ -5,31 +5,14 @@ import { Button } from "@/components/ui/button";
 export default function HomePage() {
   return (
     <>
-      {/* Hero — full-bleed HyperFrames film + brand */}
-      <section className="relative min-h-[100svh] overflow-hidden bg-ink text-paper">
-        <div className="absolute inset-0">
-          <video
-            className="h-full w-full object-cover opacity-90"
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            poster="/folga-waterline-poster.jpg"
-            aria-hidden
-          >
-            <source src="/folga-waterline.mp4" type="video/mp4" />
-          </video>
-          <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/80 to-ink/25" />
-          <div className="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-ink/40" />
-        </div>
-
-        <div className="relative mx-auto flex min-h-[100svh] w-full max-w-6xl flex-col justify-end px-5 pb-16 pt-28 md:px-8 md:pb-20">
+      {/* Hero — brand + HyperFrames product film side by side */}
+      <section className="relative overflow-hidden bg-ink text-paper">
+        <div className="mx-auto grid min-h-[calc(100svh-3.5rem)] w-full max-w-6xl items-center gap-10 px-5 py-12 md:px-8 lg:grid-cols-[0.95fr_1.05fr] lg:gap-12 lg:py-10">
           <div className="folga-hero-enter max-w-xl">
-            <p className="font-heading text-[clamp(3rem,9vw,6.5rem)] leading-[0.9] tracking-tight">
+            <p className="font-heading text-[clamp(2.75rem,7vw,5.5rem)] leading-[0.92] tracking-tight">
               Folga Fiscal
             </p>
-            <h1 className="mt-6 max-w-md text-lg leading-snug text-paper/85 md:text-xl">
+            <h1 className="mt-5 max-w-md text-lg leading-snug text-paper/80 md:text-xl">
               Veja quanto de caixa sobra — ou some — com a reforma.
             </h1>
             <div className="mt-8 flex flex-wrap gap-3">
@@ -52,11 +35,27 @@ export default function HomePage() {
               </Button>
             </div>
           </div>
+
+          <div className="folga-hero-enter relative w-full self-center ring-1 ring-paper/15">
+            <div className="aspect-video overflow-hidden bg-[#0a1018]">
+              <video
+                className="h-full w-full object-cover"
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                poster="/folga-waterline-poster.jpg"
+                aria-label="Animação da folga de caixa caindo com IBS e CBS"
+              >
+                <source src="/folga-waterline.mp4" type="video/mp4" />
+              </video>
+            </div>
+          </div>
         </div>
       </section>
 
       <div className="mx-auto w-full max-w-6xl px-5 md:px-8">
-        {/* Product UI */}
         <section className="scroll-mt-8 py-16 md:py-24" id="produto">
           <div className="mb-10 max-w-xl">
             <p className="font-mono text-xs tracking-[0.18em] text-muted-foreground uppercase">
@@ -69,12 +68,11 @@ export default function HomePage() {
               Compare a carga de hoje com IBS + CBS no ano que você escolher.
             </p>
           </div>
-          <div className="ring-1 ring-ink/10 bg-paper/90 p-4 md:p-6">
+          <div className="bg-paper/90 p-4 ring-1 ring-ink/10 md:p-6">
             <Calculator />
           </div>
         </section>
 
-        {/* Type moment */}
         <section className="grid min-h-[80svh] items-center gap-10 border-y border-ink/10 py-20 md:grid-cols-[1.1fr_0.9fr]">
           <div>
             <h2 className="font-heading text-4xl leading-[0.95] tracking-tight text-ink md:text-6xl">
@@ -89,8 +87,7 @@ export default function HomePage() {
           <div className="font-heading text-[clamp(3.5rem,11vw,7.5rem)] leading-none tracking-tight text-ink">
             −R$ 26 mil
             <p className="mt-5 font-sans text-base font-normal text-muted-foreground">
-              Exemplo do filme HyperFrames no hero — rode a calculadora com os
-              seus números.
+              Exemplo do filme no hero — rode a calculadora com os seus números.
             </p>
           </div>
         </section>
@@ -121,7 +118,6 @@ export default function HomePage() {
               ))}
             </ul>
           </div>
-
         </section>
       </div>
     </>
