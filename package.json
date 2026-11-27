@@ -10,7 +10,6 @@
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
-    "@remotion/player": "^4.0.547",
     "@tailwindcss/postcss": "^4.3.5",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",

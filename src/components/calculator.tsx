@@ -208,10 +208,10 @@ export function Calculator() {
                           ? "bg-primary text-primary-foreground"
                           : "",
                         active && locked
-                          ? "bg-accent text-accent-foreground ring-1 ring-signal/40"
+                          ? "bg-ink/90 text-paper ring-1 ring-signal"
                           : "",
                         !active && locked
-                          ? "bg-secondary/70 text-muted-foreground hover:bg-accent"
+                          ? "border border-dashed border-border bg-secondary/50 text-muted-foreground hover:bg-accent"
                           : "",
                         !active && !locked
                           ? "bg-secondary text-secondary-foreground hover:bg-accent"

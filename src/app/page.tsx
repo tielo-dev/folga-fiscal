@@ -7,19 +7,19 @@ export default function HomePage() {
   return (
     <div className="mx-auto w-full max-w-6xl px-5 md:px-8">
       {/* Hero — one screen, brand first, Remotion visual */}
-      <section className="relative grid min-h-[calc(100vh-5.5rem)] items-center gap-10 pb-16 pt-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:pb-20 lg:pt-10">
+      <section className="relative grid items-center gap-8 py-10 lg:min-h-[calc(100svh-5.5rem)] lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:py-8">
         <div className="folga-rise relative max-w-xl">
-          <p className="font-heading text-[clamp(2.75rem,8vw,5.5rem)] leading-[0.92] tracking-tight text-ink">
+          <p className="font-heading text-[clamp(2.5rem,7vw,4.75rem)] leading-[0.92] tracking-tight text-ink">
             Folga Fiscal
           </p>
-          <h1 className="mt-6 max-w-md text-xl leading-snug text-ink/85 md:text-2xl">
+          <h1 className="mt-5 max-w-md text-lg leading-snug text-ink/85 md:text-xl">
             Veja quanto de caixa sobra — ou some — com a reforma.
           </h1>
-          <p className="mt-4 max-w-md text-base text-muted-foreground">
+          <p className="mt-3 max-w-md text-sm text-muted-foreground md:text-base">
             Simule IBS, CBS e o efeito no giro. Resposta em reais, sem planilha
             frágil.
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-6 flex flex-wrap gap-3">
             <Button
               size="lg"
               className="btn-step h-11 px-5"
@@ -40,7 +40,7 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="folga-rise folga-rise-delay-1 w-full">
+        <div className="folga-rise folga-rise-delay-1 w-full self-center">
           <HeroPlayer />
         </div>
       </section>
