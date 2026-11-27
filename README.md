@@ -5,7 +5,7 @@ Micro SaaS para simular o impacto da **reforma tributária brasileira** (IBS + C
 ## O que faz
 
 - Compara a carga atual (PIS, COFINS, ICMS, ISS) com o IVA dual
-- Hero animado (Remotion) mostrando a folga de caixa caindo com a reforma
+- Hero com filme HyperFrames (HTML → MP4) da folga de caixa caindo
 - Freemium: 2026–2027 livres; Pro até 2033 + PDF
 - Planos Livre / Pro / Escritório
 
@@ -18,10 +18,21 @@ npm run dev
 
 Abra [http://localhost:4317](http://localhost:4317).
 
+## Filme HyperFrames
+
+A composição fica em `video/`. Para editar e re-renderizar:
+
+```bash
+cd video
+# via skill launcher, no projeto:
+# node ../.agents/skills/hyperframes/scripts/plugin-cli.mjs preview --background
+# node ../.agents/skills/hyperframes/scripts/plugin-cli.mjs render --output ../public/folga-waterline.mp4
+```
+
 ## Aviso
 
 O motor tributário é **educativo** e usa alíquotas de transição ilustrativas. Não substitui parecer contábil ou jurídico.
 
 ## Stack
 
-Next.js, TypeScript, Tailwind CSS, shadcn/ui, Remotion Player.
+Next.js, TypeScript, Tailwind CSS, shadcn/ui, HyperFrames.

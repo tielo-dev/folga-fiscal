@@ -1,108 +1,129 @@
 import Link from "next/link";
 import { Calculator } from "@/components/calculator";
-import { HeroPlayer } from "@/components/hero-player";
 import { Button } from "@/components/ui/button";
 
 export default function HomePage() {
   return (
-    <div className="mx-auto w-full max-w-6xl px-5 md:px-8">
-      {/* Hero — one screen, brand first, Remotion visual */}
-      <section className="relative grid items-center gap-8 py-10 lg:min-h-[calc(100svh-5.5rem)] lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:py-8">
-        <div className="folga-rise relative max-w-xl">
-          <p className="font-heading text-[clamp(2.5rem,7vw,4.75rem)] leading-[0.92] tracking-tight text-ink">
-            Folga Fiscal
-          </p>
-          <h1 className="mt-5 max-w-md text-lg leading-snug text-ink/85 md:text-xl">
-            Veja quanto de caixa sobra — ou some — com a reforma.
-          </h1>
-          <p className="mt-3 max-w-md text-sm text-muted-foreground md:text-base">
-            Simule IBS, CBS e o efeito no giro. Resposta em reais, sem planilha
-            frágil.
-          </p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Button
-              size="lg"
-              className="btn-step h-11 px-5"
-              nativeButton={false}
-              render={<Link href="/#calculadora" />}
-            >
-              Abrir calculadora
-            </Button>
-            <Button
-              size="lg"
-              variant="outline"
-              className="btn-step h-11 px-5"
-              nativeButton={false}
-              render={<Link href="/precos" />}
-            >
-              Ver planos
-            </Button>
-          </div>
+    <>
+      {/* Hero — full-bleed HyperFrames film + brand */}
+      <section className="relative min-h-[100svh] overflow-hidden bg-ink text-paper">
+        <div className="absolute inset-0">
+          <video
+            className="h-full w-full object-cover opacity-90"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            poster="/folga-waterline-poster.jpg"
+            aria-hidden
+          >
+            <source src="/folga-waterline.mp4" type="video/mp4" />
+          </video>
+          <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/80 to-ink/25" />
+          <div className="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-ink/40" />
         </div>
 
-        <div className="folga-rise folga-rise-delay-1 w-full self-center">
-          <HeroPlayer />
+        <div className="relative mx-auto flex min-h-[100svh] w-full max-w-6xl flex-col justify-end px-5 pb-16 pt-28 md:px-8 md:pb-20">
+          <div className="folga-hero-enter max-w-xl">
+            <p className="font-heading text-[clamp(3rem,9vw,6.5rem)] leading-[0.9] tracking-tight">
+              Folga Fiscal
+            </p>
+            <h1 className="mt-6 max-w-md text-lg leading-snug text-paper/85 md:text-xl">
+              Veja quanto de caixa sobra — ou some — com a reforma.
+            </h1>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button
+                size="lg"
+                className="btn-step h-12 bg-signal px-6 text-ink hover:bg-signal/90"
+                nativeButton={false}
+                render={<Link href="/#calculadora" />}
+              >
+                Abrir calculadora
+              </Button>
+              <Button
+                size="lg"
+                variant="outline"
+                className="btn-step h-12 border-paper/25 bg-transparent px-6 text-paper hover:bg-paper/10 hover:text-paper"
+                nativeButton={false}
+                render={<Link href="/precos" />}
+              >
+                Ver planos
+              </Button>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Product UI — calculator as the real thing */}
-      <section className="scroll-mt-8 border-t border-border/80 pt-16 md:pt-20">
-        <div className="mb-8 max-w-xl">
-          <h2 className="font-heading text-3xl tracking-tight text-ink md:text-4xl">
-            A conta que o sócio quer ouvir
-          </h2>
-          <p className="mt-3 text-muted-foreground">
-            Compare a carga de hoje com IBS + CBS no ano que você escolher.
-          </p>
-        </div>
-        <div className="overflow-hidden rounded-[1.25rem] bg-paper p-1 ring-1 ring-border/80 md:p-2">
-          <div className="rounded-[1rem] bg-background/80 p-4 md:p-6">
+      <div className="mx-auto w-full max-w-6xl px-5 md:px-8">
+        {/* Product UI */}
+        <section className="scroll-mt-8 py-16 md:py-24" id="produto">
+          <div className="mb-10 max-w-xl">
+            <p className="font-mono text-xs tracking-[0.18em] text-muted-foreground uppercase">
+              O produto
+            </p>
+            <h2 className="font-heading mt-3 text-3xl tracking-tight text-ink md:text-5xl">
+              A conta que o sócio quer ouvir
+            </h2>
+            <p className="mt-4 text-muted-foreground md:text-lg">
+              Compare a carga de hoje com IBS + CBS no ano que você escolher.
+            </p>
+          </div>
+          <div className="ring-1 ring-ink/10 bg-paper/90 p-4 md:p-6">
             <Calculator />
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Dealt moment — type-led cash fact */}
-      <section className="mt-24 grid min-h-[70vh] items-center gap-10 border-t border-border/80 py-20 md:grid-cols-[1fr_1fr]">
-        <div>
-          <h2 className="font-heading text-4xl leading-none tracking-tight text-ink md:text-5xl">
-            O split corta a folga
-            <span className="text-signal"> antes</span> da guia.
-          </h2>
-          <p className="mt-5 max-w-md text-muted-foreground">
-            A reforma não muda só a alíquota. Muda quando o dinheiro deixa de
-            ser seu. A Folga Fiscal mostra os dois efeitos juntos.
-          </p>
-        </div>
-        <div className="font-heading text-[clamp(3.5rem,10vw,7rem)] leading-none tracking-tight text-ink">
-          −R$ 26 mil
-          <p className="mt-4 font-sans text-base font-normal text-muted-foreground">
-            Exemplo ilustrativo de folga mensal perdida no cenário do hero —
-            rode a calculadora com os seus números.
-          </p>
-        </div>
-      </section>
+        {/* Type moment */}
+        <section className="grid min-h-[80svh] items-center gap-10 border-y border-ink/10 py-20 md:grid-cols-[1.1fr_0.9fr]">
+          <div>
+            <h2 className="font-heading text-4xl leading-[0.95] tracking-tight text-ink md:text-6xl">
+              O split corta a folga{" "}
+              <span className="text-drain">antes</span> da guia.
+            </h2>
+            <p className="mt-6 max-w-md text-muted-foreground md:text-lg">
+              A reforma não muda só a alíquota. Muda quando o dinheiro deixa de
+              ser seu. A Folga Fiscal mostra os dois efeitos juntos.
+            </p>
+          </div>
+          <div className="font-heading text-[clamp(3.5rem,11vw,7.5rem)] leading-none tracking-tight text-ink">
+            −R$ 26 mil
+            <p className="mt-5 font-sans text-base font-normal text-muted-foreground">
+              Exemplo do filme HyperFrames no hero — rode a calculadora com os
+              seus números.
+            </p>
+          </div>
+        </section>
 
-      <section className="mb-8 border-t border-border/80 py-16">
-        <h2 className="font-heading text-3xl text-ink md:text-4xl">
-          Para quem decide preço e regime
-        </h2>
-        <p className="mt-4 max-w-lg text-muted-foreground">
-          Dono de PME e contador usam a Folga Fiscal para traduzir a reforma em
-          reais — e escolher o próximo passo com o caixa à vista.
-        </p>
-        <ul className="mt-8 grid gap-4 text-sm md:grid-cols-3">
-          {[
-            "Carga atual vs IBS + CBS, lado a lado",
-            "2026–2027 livres; Pro até 2033 com PDF",
-            "Linguagem de caixa, não de jargão normativo",
-          ].map((item) => (
-            <li key={item} className="border-l-2 border-signal pl-4 text-ink/90">
-              {item}
-            </li>
-          ))}
-        </ul>
-      </section>
-    </div>
+        <section className="py-16 md:py-24">
+          <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
+            <div>
+              <h2 className="font-heading text-3xl text-ink md:text-4xl">
+                Para quem decide preço e regime
+              </h2>
+              <p className="mt-4 max-w-md text-muted-foreground">
+                Dono de PME e contador usam a Folga Fiscal para traduzir a
+                reforma em reais.
+              </p>
+            </div>
+            <ul className="grid gap-5 text-base md:grid-cols-3">
+              {[
+                "Carga atual vs IBS + CBS, lado a lado",
+                "2026–2027 livres; Pro até 2033 com PDF",
+                "Linguagem de caixa, não de jargão normativo",
+              ].map((item) => (
+                <li
+                  key={item}
+                  className="border-l-2 border-signal pl-4 text-ink/90"
+                >
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+        </section>
+      </div>
+    </>
   );
 }

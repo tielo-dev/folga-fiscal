@@ -26,42 +26,44 @@
   --color-ink: var(--ink);
   --color-paper: var(--paper);
   --color-signal: var(--signal);
-  --color-amber: var(--amber);
+  --color-drain: var(--drain);
   --color-mist: var(--mist);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
   --radius-xl: calc(var(--radius) + 4px);
-  --font-sans: var(--font-public-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-syne), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono-face), ui-monospace, monospace;
 }
 
 @layer base {
   :root {
-    --background: #eef1f4;
-    --foreground: #0b1320;
-    --card: #f7f8fa;
-    --card-foreground: #0b1320;
-    --popover: #f7f8fa;
-    --popover-foreground: #0b1320;
-    --primary: #0f8a7e;
-    --primary-foreground: #f4fffd;
-    --secondary: #dde3ea;
-    --secondary-foreground: #0b1320;
-    --muted: #e3e8ee;
-    --muted-foreground: #5b6b7c;
-    --accent: #d7f0ec;
-    --accent-foreground: #0a4f48;
-    --destructive: #b42318;
-    --border: #c8d2dc;
-    --input: #c8d2dc;
-    --ring: #0f8a7e;
-    --ink: #0b1320;
-    --paper: #f7f8fa;
-    --signal: #0f8a7e;
-    --amber: #e3a008;
-    --mist: #c8d2dc;
-    --radius: 0.75rem;
+    /* Ledger night — fiscal ink, gold signal, cool steel paper */
+    --background: #e6ebf0;
+    --foreground: #0a1018;
+    --card: #f4f6f8;
+    --card-foreground: #0a1018;
+    --popover: #f4f6f8;
+    --popover-foreground: #0a1018;
+    --primary: #0a1018;
+    --primary-foreground: #f4f6f8;
+    --secondary: #d5dde6;
+    --secondary-foreground: #0a1018;
+    --muted: #d9e0e8;
+    --muted-foreground: #5a6878;
+    --accent: #e8a317;
+    --accent-foreground: #0a1018;
+    --destructive: #d94a3d;
+    --border: #c2ccd8;
+    --input: #c2ccd8;
+    --ring: #e8a317;
+    --ink: #0a1018;
+    --paper: #f4f6f8;
+    --signal: #e8a317;
+    --drain: #d94a3d;
+    --mist: #9aa7b5;
+    --radius: 0.35rem;
   }
 
   * {
@@ -71,8 +73,7 @@
   body {
     @apply bg-background text-foreground antialiased;
     background-image:
-      radial-gradient(ellipse 90% 55% at 100% -10%, rgba(15, 138, 126, 0.12), transparent 55%),
-      linear-gradient(180deg, #e8ecf1 0%, #eef1f4 45%, #e6ebf0 100%);
+      linear-gradient(180deg, #dde4ec 0%, #e6ebf0 40%, #dfe5ec 100%);
     background-attachment: fixed;
     min-height: 100vh;
   }
@@ -88,7 +89,7 @@
     }
     .folga-rise,
     .folga-bar,
-    .folga-glow {
+    .folga-hero-enter {
       animation: none !important;
     }
   }
@@ -97,7 +98,7 @@
 @keyframes folga-rise {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
@@ -114,16 +115,33 @@
   }
 }
 
+@keyframes folga-hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
 .folga-rise {
-  animation: folga-rise 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: folga-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .folga-rise-delay-1 {
-  animation-delay: 0.1s;
+  animation-delay: 0.12s;
 }
 
 .folga-rise-delay-2 {
-  animation-delay: 0.2s;
+  animation-delay: 0.22s;
+}
+
+.folga-hero-enter {
+  animation: folga-hero-enter 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .folga-bar {

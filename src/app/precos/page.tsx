@@ -50,100 +50,80 @@ const PLANS = [
 
 export default function PricingPage() {
   return (
-    <div className="mx-auto w-full max-w-6xl px-5 pb-16 pt-8 md:px-8">
-      <div className="folga-rise max-w-2xl">
-        <h1 className="font-heading text-4xl tracking-tight text-ink md:text-5xl">
-          Planos da Folga Fiscal
-        </h1>
-        <p className="mt-4 text-muted-foreground">
-          Comece grátis na janela crítica da reforma. Escalone para Pro quando
-          precisar de PDF, anos longos ou multi-cliente.
-        </p>
-      </div>
+    <div className="min-h-[100svh] bg-ink text-paper">
+      <div className="mx-auto w-full max-w-6xl px-5 py-16 md:px-8 md:py-20">
+        <div className="folga-rise max-w-2xl">
+          <h1 className="font-heading text-4xl tracking-tight md:text-6xl">
+            Planos da Folga Fiscal
+          </h1>
+          <p className="mt-5 text-paper/65 md:text-lg">
+            Comece grátis na janela crítica da reforma. Escalone para Pro quando
+            precisar de PDF, anos longos ou multi-cliente.
+          </p>
+        </div>
 
-      <div className="folga-rise folga-rise-delay-1 mt-12 grid gap-5 lg:grid-cols-3">
-        {PLANS.map((plan) => (
-          <article
-            key={plan.name}
-            className={[
-              "flex flex-col rounded-2xl p-6 ring-1",
-              plan.highlight
-                ? "bg-ink text-paper ring-ink"
-                : "bg-paper/80 text-ink ring-border/80",
-            ].join(" ")}
-          >
-            <div className="flex items-baseline justify-between gap-3">
-              <h2 className="font-heading text-2xl">{plan.name}</h2>
-              {plan.highlight && (
-                <span className="rounded-md bg-signal px-2 py-1 text-xs text-primary-foreground">
-                  foco
-                </span>
-              )}
-            </div>
-            <p
+        <div className="folga-rise folga-rise-delay-1 mt-14 grid gap-4 lg:grid-cols-3">
+          {PLANS.map((plan) => (
+            <article
+              key={plan.name}
               className={[
-                "mt-3 text-sm",
-                plan.highlight ? "text-paper/65" : "text-muted-foreground",
+                "flex flex-col p-6 ring-1",
+                plan.highlight
+                  ? "bg-signal text-ink ring-signal"
+                  : "bg-paper/5 text-paper ring-paper/15",
               ].join(" ")}
             >
-              {plan.blurb}
-            </p>
-            <p className="mt-6 flex items-end gap-1">
-              <span className="font-heading text-4xl">{plan.price}</span>
-              <span
+              <div className="flex items-baseline justify-between gap-3">
+                <h2 className="font-heading text-2xl">{plan.name}</h2>
+                {plan.highlight && (
+                  <span className="bg-ink px-2 py-1 font-mono text-[10px] tracking-wider text-paper uppercase">
+                    foco
+                  </span>
+                )}
+              </div>
+              <p
                 className={[
-                  "pb-1 text-sm",
-                  plan.highlight ? "text-paper/55" : "text-muted-foreground",
+                  "mt-3 text-sm",
+                  plan.highlight ? "text-ink/70" : "text-paper/55",
                 ].join(" ")}
               >
-                {plan.period}
-              </span>
-            </p>
-            <ul className="mt-6 flex-1 space-y-2.5 text-sm">
-              {plan.features.map((f) => (
-                <li key={f} className="flex gap-2">
-                  <span
-                    className={
-                      plan.highlight ? "text-[#5ed0c1]" : "text-signal"
-                    }
-                  >
-                    —
-                  </span>
-                  <span>{f}</span>
-                </li>
-              ))}
-            </ul>
-            <Button
-              className="mt-8 w-full"
-              variant={plan.highlight ? "secondary" : "default"}
-              nativeButton={false}
-              render={<Link href={plan.href} />}
-            >
-              {plan.cta}
-            </Button>
-          </article>
-        ))}
+                {plan.blurb}
+              </p>
+              <p className="mt-8 flex items-end gap-1">
+                <span className="font-heading text-4xl">{plan.price}</span>
+                <span
+                  className={[
+                    "pb-1 text-sm",
+                    plan.highlight ? "text-ink/55" : "text-paper/45",
+                  ].join(" ")}
+                >
+                  {plan.period}
+                </span>
+              </p>
+              <ul className="mt-6 flex-1 space-y-2.5 text-sm">
+                {plan.features.map((f) => (
+                  <li key={f} className="flex gap-2">
+                    <span aria-hidden>—</span>
+                    <span>{f}</span>
+                  </li>
+                ))}
+              </ul>
+              <Button
+                className={[
+                  "mt-8 w-full btn-step",
+                  plan.highlight
+                    ? "bg-ink text-paper hover:bg-ink/90"
+                    : "bg-paper text-ink hover:bg-paper/90",
+                ].join(" ")}
+                nativeButton={false}
+                render={<Link href={plan.href} />}
+              >
+                {plan.cta}
+              </Button>
+            </article>
+          ))}
+        </div>
       </div>
-
-      <section className="folga-rise folga-rise-delay-2 mt-16 max-w-3xl">
-        <h2 className="font-heading text-2xl text-ink md:text-3xl">
-          Outras formas de monetização (roadmap)
-        </h2>
-        <ul className="mt-5 space-y-3 text-sm text-muted-foreground">
-          <li>
-            <strong className="text-foreground">API / ERP</strong> — cobrança
-            por chamada depois do product-market fit com contabilidades.
-          </li>
-          <li>
-            <strong className="text-foreground">Parceria com contadores</strong>{" "}
-            — rev share em leads de quem pede ajuda humana após a simulação.
-          </li>
-          <li>
-            <strong className="text-foreground">White-label anual</strong> —
-            pacote fechado para redes de escritórios na janela 2026–2028.
-          </li>
-        </ul>
-      </section>
     </div>
   );
 }

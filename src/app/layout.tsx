@@ -1,18 +1,25 @@
 import type { Metadata } from "next";
-import { Public_Sans, Syne } from "next/font/google";
+import { IBM_Plex_Mono, Outfit, Source_Sans_3 } from "next/font/google";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import "./globals.css";
 
-const syne = Syne({
-  variable: "--font-syne",
+const outfit = Outfit({
+  variable: "--font-display",
   subsets: ["latin"],
   weight: ["500", "600", "700", "800"],
 });
 
-const publicSans = Public_Sans({
-  variable: "--font-public-sans",
+const sourceSans = Source_Sans_3({
+  variable: "--font-body",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+});
+
+const plexMono = IBM_Plex_Mono({
+  variable: "--font-mono-face",
+  subsets: ["latin"],
+  weight: ["400", "500"],
 });
 
 export const metadata: Metadata = {
@@ -31,8 +38,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR" data-type="software">
-      <body className={`${syne.variable} ${publicSans.variable} antialiased`}>
+    <html lang="pt-BR" data-type="software" data-radius="sharp">
+      <body
+        className={`${outfit.variable} ${sourceSans.variable} ${plexMono.variable} antialiased`}
+      >
         <SiteHeader />
         <main>{children}</main>
         <SiteFooter />

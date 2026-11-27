@@ -104,7 +104,7 @@ export function Calculator() {
   return (
     <section id="calculadora" className="scroll-mt-8">
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
-        <div className="rounded-2xl bg-paper p-5 ring-1 ring-border/80 md:p-7">
+        <div className="bg-paper p-5 ring-1 ring-ink/10 md:p-7">
           <h2 className="font-heading text-2xl tracking-tight text-ink md:text-3xl">
             Quanto de folga a reforma tira do caixa?
           </h2>
@@ -203,18 +203,18 @@ export function Calculator() {
                       type="button"
                       onClick={() => setYear(y)}
                       className={[
-                        "rounded-lg px-3 py-2 text-sm transition-colors",
+                        "px-3 py-2 text-sm transition-colors",
                         active && !locked
-                          ? "bg-primary text-primary-foreground"
+                          ? "bg-ink text-paper"
                           : "",
                         active && locked
-                          ? "bg-ink/90 text-paper ring-1 ring-signal"
+                          ? "bg-ink text-paper ring-1 ring-signal"
                           : "",
                         !active && locked
-                          ? "border border-dashed border-border bg-secondary/50 text-muted-foreground hover:bg-accent"
+                          ? "border border-dashed border-border bg-secondary/50 text-muted-foreground hover:bg-secondary"
                           : "",
                         !active && !locked
-                          ? "bg-secondary text-secondary-foreground hover:bg-accent"
+                          ? "bg-secondary text-secondary-foreground hover:bg-muted"
                           : "",
                       ].join(" ")}
                     >
@@ -225,7 +225,7 @@ export function Calculator() {
                 })}
               </div>
               {yearLocked && (
-                <div className="rounded-xl bg-accent/70 px-4 py-3 text-sm text-accent-foreground">
+                <div className="bg-signal/15 px-4 py-3 text-sm text-ink ring-1 ring-signal/40">
                   Cenários de {year} fazem parte do{" "}
                   <strong>Folga Pro</strong>. Você ainda vê o resultado de 2027
                   abaixo.{" "}
@@ -248,13 +248,13 @@ export function Calculator() {
         </div>
 
         <div className="folga-rise flex flex-col gap-4">
-          <div className="rounded-2xl bg-ink px-5 py-6 text-paper md:px-7 md:py-8">
-            <p className="text-sm text-paper/55">
+          <div className="bg-ink px-5 py-6 text-paper md:px-7 md:py-8">
+            <p className="font-mono text-xs tracking-[0.14em] text-paper/55 uppercase">
               Resultado · {yearLocked ? 2027 : result.year}
             </p>
             <p className="font-heading mt-3 text-3xl leading-tight md:text-4xl">
               {worse ? "Carga sobe" : "Carga cai"}{" "}
-              <span className="text-[#5ed0c1]">
+              <span className="text-signal">
                 {formatSignedPct(result.delta.relativePercent)}
               </span>
             </p>
@@ -298,7 +298,7 @@ export function Calculator() {
             />
           </div>
 
-          <div className="flex flex-col gap-3 rounded-2xl bg-paper/80 p-5 ring-1 ring-border/80 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-3 bg-paper/80 p-5 ring-1 ring-ink/10 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p className="text-sm font-medium text-ink">Relatório em PDF</p>
               <p className="text-sm text-muted-foreground">
@@ -398,8 +398,8 @@ function BarBlock({
       <div className="h-2.5 overflow-hidden rounded-full bg-white/10">
         <div
           className={[
-            "folga-bar h-full rounded-full",
-            tone === "moss" ? "bg-[#5ed0c1]" : "bg-white/45",
+            "folga-bar h-full",
+            tone === "moss" ? "bg-signal" : "bg-white/45",
           ].join(" ")}
           style={{ width: `${Math.max(width, 4)}%` }}
         />
@@ -418,8 +418,8 @@ function Breakdown({
   total: number;
 }) {
   return (
-    <div className="rounded-2xl bg-paper/80 p-5 ring-1 ring-border/80">
-      <p className="text-xs tracking-[0.16em] text-muted-foreground uppercase">
+    <div className="bg-paper/80 p-5 ring-1 ring-ink/10">
+      <p className="font-mono text-xs tracking-[0.16em] text-muted-foreground uppercase">
         {title}
       </p>
       <ul className="mt-3 space-y-2">
