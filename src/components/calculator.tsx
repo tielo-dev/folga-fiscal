@@ -104,9 +104,8 @@ export function Calculator() {
   return (
     <section id="calculadora" className="scroll-mt-8">
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
-        <div className="rounded-2xl bg-paper/80 p-5 ring-1 ring-border/80 backdrop-blur-sm md:p-7">
-          <p className="text-xs tracking-[0.2em] text-moss uppercase">Entradas</p>
-          <h2 className="font-heading mt-2 text-2xl text-ink md:text-3xl">
+        <div className="rounded-2xl bg-paper p-5 ring-1 ring-border/80 md:p-7">
+          <h2 className="font-heading text-2xl tracking-tight text-ink md:text-3xl">
             Quanto de folga a reforma tira do caixa?
           </h2>
           <p className="mt-2 text-sm text-muted-foreground">
@@ -209,7 +208,7 @@ export function Calculator() {
                           ? "bg-primary text-primary-foreground"
                           : "",
                         active && locked
-                          ? "bg-accent text-accent-foreground ring-1 ring-moss/40"
+                          ? "bg-accent text-accent-foreground ring-1 ring-signal/40"
                           : "",
                         !active && locked
                           ? "bg-secondary/70 text-muted-foreground hover:bg-accent"
@@ -250,12 +249,12 @@ export function Calculator() {
 
         <div className="folga-rise flex flex-col gap-4">
           <div className="rounded-2xl bg-ink px-5 py-6 text-paper md:px-7 md:py-8">
-            <p className="text-xs tracking-[0.2em] text-moss-foreground/70 uppercase">
+            <p className="text-sm text-paper/55">
               Resultado · {yearLocked ? 2027 : result.year}
             </p>
             <p className="font-heading mt-3 text-3xl leading-tight md:text-4xl">
               {worse ? "Carga sobe" : "Carga cai"}{" "}
-              <span className="text-[#9fd9c4]">
+              <span className="text-[#5ed0c1]">
                 {formatSignedPct(result.delta.relativePercent)}
               </span>
             </p>
@@ -400,7 +399,7 @@ function BarBlock({
         <div
           className={[
             "folga-bar h-full rounded-full",
-            tone === "moss" ? "bg-[#5cbc9a]" : "bg-white/45",
+            tone === "moss" ? "bg-[#5ed0c1]" : "bg-white/45",
           ].join(" ")}
           style={{ width: `${Math.max(width, 4)}%` }}
         />

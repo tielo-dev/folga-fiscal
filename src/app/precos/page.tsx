@@ -52,8 +52,7 @@ export default function PricingPage() {
   return (
     <div className="mx-auto w-full max-w-6xl px-5 pb-16 pt-8 md:px-8">
       <div className="folga-rise max-w-2xl">
-        <p className="text-xs tracking-[0.2em] text-moss uppercase">Preços</p>
-        <h1 className="font-heading mt-3 text-4xl text-ink md:text-5xl">
+        <h1 className="font-heading text-4xl tracking-tight text-ink md:text-5xl">
           Planos da Folga Fiscal
         </h1>
         <p className="mt-4 text-muted-foreground">
@@ -76,7 +75,7 @@ export default function PricingPage() {
             <div className="flex items-baseline justify-between gap-3">
               <h2 className="font-heading text-2xl">{plan.name}</h2>
               {plan.highlight && (
-                <span className="rounded-md bg-[#1f6f5b] px-2 py-1 text-xs text-[#f4faf7]">
+                <span className="rounded-md bg-signal px-2 py-1 text-xs text-primary-foreground">
                   foco
                 </span>
               )}
@@ -105,7 +104,7 @@ export default function PricingPage() {
                 <li key={f} className="flex gap-2">
                   <span
                     className={
-                      plan.highlight ? "text-[#9fd9c4]" : "text-moss"
+                      plan.highlight ? "text-[#5ed0c1]" : "text-signal"
                     }
                   >
                     —

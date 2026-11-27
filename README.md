@@ -1,12 +1,13 @@
 # Folga Fiscal
 
-Micro SaaS para simular o impacto da **reforma tributária brasileira** (IBS + CBS) no caixa da empresa — e quanto de folga some ou sobra na transição.
+Micro SaaS para simular o impacto da **reforma tributária brasileira** (IBS + CBS) no caixa da empresa — e quanto de folga some ou sobra na transição 2026–2033.
 
 ## O que faz
 
-- Compara a carga atual (PIS, COFINS, ICMS, ISS) com o IVA dual na transição 2026–2033
-- Freemium: anos 2026–2027 livres; cenários longos e PDF no plano Pro
-- Página de preços com Livre / Pro / Escritório
+- Compara a carga atual (PIS, COFINS, ICMS, ISS) com o IVA dual
+- Hero animado (Remotion) mostrando a folga de caixa caindo com a reforma
+- Freemium: 2026–2027 livres; Pro até 2033 + PDF
+- Planos Livre / Pro / Escritório
 
 ## Como rodar
 
@@ -23,4 +24,4 @@ O motor tributário é **educativo** e usa alíquotas de transição ilustrativa
 
 ## Stack
 
-Next.js, TypeScript, Tailwind CSS, shadcn/ui.
+Next.js, TypeScript, Tailwind CSS, shadcn/ui, Remotion Player.
