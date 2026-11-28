@@ -24,46 +24,43 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-ink: var(--ink);
-  --color-paper: var(--paper);
-  --color-signal: var(--signal);
+  --color-chalk: var(--chalk);
+  --color-indigo: var(--indigo);
   --color-drain: var(--drain);
-  --color-mist: var(--mist);
   --radius-sm: calc(var(--radius) - 2px);
   --radius-md: var(--radius);
-  --radius-lg: calc(var(--radius) + 2px);
-  --radius-xl: calc(var(--radius) + 4px);
+  --radius-lg: calc(var(--radius) + 4px);
+  --radius-xl: calc(var(--radius) + 8px);
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-display), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-mono-face), ui-monospace, monospace;
 }
 
 @layer base {
   :root {
-    /* Ledger night — fiscal ink, gold signal, cool steel paper */
-    --background: #e6ebf0;
-    --foreground: #0a1018;
-    --card: #f4f6f8;
-    --card-foreground: #0a1018;
-    --popover: #f4f6f8;
-    --popover-foreground: #0a1018;
-    --primary: #0a1018;
-    --primary-foreground: #f4f6f8;
-    --secondary: #d5dde6;
-    --secondary-foreground: #0a1018;
-    --muted: #d9e0e8;
-    --muted-foreground: #5a6878;
-    --accent: #e8a317;
-    --accent-foreground: #0a1018;
-    --destructive: #d94a3d;
-    --border: #c2ccd8;
-    --input: #c2ccd8;
-    --ring: #e8a317;
-    --ink: #0a1018;
-    --paper: #f4f6f8;
-    --signal: #e8a317;
-    --drain: #d94a3d;
-    --mist: #9aa7b5;
-    --radius: 0.35rem;
+    /* Folha clara — indigo de ação, sem dark/ouro */
+    --background: #eef2f7;
+    --foreground: #1a2332;
+    --card: #ffffff;
+    --card-foreground: #1a2332;
+    --popover: #ffffff;
+    --popover-foreground: #1a2332;
+    --primary: #2f5bea;
+    --primary-foreground: #ffffff;
+    --secondary: #dde5f0;
+    --secondary-foreground: #1a2332;
+    --muted: #e4eaf2;
+    --muted-foreground: #6b7785;
+    --accent: #e8edff;
+    --accent-foreground: #1a2a6b;
+    --destructive: #c73e3a;
+    --border: #cfd8e6;
+    --input: #cfd8e6;
+    --ring: #2f5bea;
+    --ink: #1a2332;
+    --chalk: #eef2f7;
+    --indigo: #2f5bea;
+    --drain: #c73e3a;
+    --radius: 0.5rem;
   }
 
   * {
@@ -72,9 +69,6 @@
 
   body {
     @apply bg-background text-foreground antialiased;
-    background-image:
-      linear-gradient(180deg, #dde4ec 0%, #e6ebf0 40%, #dfe5ec 100%);
-    background-attachment: fixed;
     min-height: 100vh;
   }
 
@@ -87,18 +81,17 @@
     html {
       scroll-behavior: auto;
     }
-    .folga-rise,
-    .folga-bar,
-    .folga-hero-enter {
+    .ff-enter,
+    .ff-bar {
       animation: none !important;
     }
   }
 }
 
-@keyframes folga-rise {
+@keyframes ff-enter {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(16px);
   }
   to {
     opacity: 1;
@@ -106,7 +99,7 @@
   }
 }
 
-@keyframes folga-bar {
+@keyframes ff-bar {
   from {
     transform: scaleX(0);
   }
@@ -115,48 +108,27 @@
   }
 }
 
-@keyframes folga-hero-enter {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-    filter: blur(6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-    filter: blur(0);
-  }
+.ff-enter {
+  animation: ff-enter 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.folga-rise {
-  animation: folga-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.folga-rise-delay-1 {
+.ff-enter-delay {
   animation-delay: 0.12s;
 }
 
-.folga-rise-delay-2 {
-  animation-delay: 0.22s;
-}
-
-.folga-hero-enter {
-  animation: folga-hero-enter 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.folga-bar {
+.ff-bar {
   transform-origin: left;
-  animation: folga-bar 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: ff-bar 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.btn-step {
+.ff-btn {
   transition: transform 120ms ease, background-color 120ms ease;
 }
 
-.btn-step:hover {
+.ff-btn:hover {
   transform: translateY(-1px);
 }
 
-.btn-step:active {
+.ff-btn:active {
   transform: translateY(1px);
 }

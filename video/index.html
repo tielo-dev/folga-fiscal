@@ -2,8 +2,9 @@
 <html
   lang="pt-BR"
   data-composition-variables='[
-    {"id":"cashStart","type":"string","label":"Caixa inicial","default":"R$ 82.000"},
-    {"id":"cashDelta","type":"string","label":"Delta","default":"−R$ 26.500"}
+    {"id":"today","type":"string","label":"Carga hoje","default":"R$ 156 mil"},
+    {"id":"reform","type":"string","label":"Carga reforma","default":"R$ 182 mil"},
+    {"id":"folga","type":"string","label":"Folga perdida","default":"−R$ 26 mil"}
   ]'
 >
   <head>
@@ -12,16 +13,16 @@
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <style>
       :root {
-        --ground: #0a1018;
-        --ink: #f2f4f7;
-        --muted: #9aa7b5;
-        --signal: #e8a317;
-        --drain: #d94a3d;
-        --water: #2aada0;
-        --water-deep: #127a70;
-        --line: rgba(242, 244, 247, 0.18);
+        --chalk: #eef2f7;
+        --paper: #ffffff;
+        --ink: #1a2332;
+        --muted: #6b7785;
+        --indigo: #2f5bea;
+        --drain: #c73e3a;
+        --bar-today: #94a3b8;
+        --bar-reform: #2f5bea;
         --font-display: "Outfit", sans-serif;
-        --font-mono: "IBM Plex Mono", monospace;
+        --font-body: "Inter", sans-serif;
       }
       * {
         margin: 0;
@@ -34,105 +35,102 @@
         width: 1920px;
         height: 1080px;
         overflow: hidden;
-        background: var(--ground);
+        background: var(--chalk);
       }
       #root {
         position: relative;
         width: 100%;
         height: 100%;
         overflow: hidden;
-        background: var(--ground);
-        font-family: var(--font-display);
+        background: var(--chalk);
+        font-family: var(--font-body);
         color: var(--ink);
       }
-      .ground-glow {
+      .sheet {
         position: absolute;
-        inset: 0;
-        background:
-          radial-gradient(ellipse 60% 50% at 70% 20%, rgba(42, 173, 160, 0.32), transparent 62%),
-          radial-gradient(ellipse 45% 40% at 20% 85%, rgba(232, 163, 23, 0.12), transparent 55%);
+        left: 96px;
+        right: 96px;
+        top: 80px;
+        bottom: 80px;
+        background: var(--paper);
+        box-shadow: 0 24px 80px rgba(26, 35, 50, 0.08);
       }
-      .grid {
+      .title {
         position: absolute;
-        inset: 0;
-        background-image:
-          linear-gradient(rgba(242, 244, 247, 0.045) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(242, 244, 247, 0.045) 1px, transparent 1px);
-        background-size: 80px 80px;
-        mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.5), transparent 88%);
+        left: 80px;
+        top: 64px;
+        font-family: var(--font-display);
+        font-size: 48px;
+        font-weight: 700;
+        letter-spacing: -0.04em;
       }
-      .cash-block {
+      .subtitle {
         position: absolute;
-        left: 120px;
-        top: 120px;
-        z-index: 3;
-      }
-      .cash-label {
+        left: 80px;
+        top: 128px;
         font-size: 28px;
         color: var(--muted);
-        margin-bottom: 18px;
-        font-family: var(--font-mono);
+        max-width: 720px;
       }
-      .cash-value {
-        font-size: 128px;
-        font-weight: 700;
-        letter-spacing: -0.05em;
-        line-height: 1;
-      }
-      .delta-block {
+      .cols {
         position: absolute;
-        right: 120px;
-        top: 140px;
-        z-index: 3;
-        text-align: right;
+        left: 80px;
+        right: 80px;
+        top: 220px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 64px;
       }
-      .delta-value {
-        font-size: 56px;
-        font-weight: 700;
-        color: var(--drain);
-        letter-spacing: -0.03em;
-      }
-      .delta-note {
-        margin-top: 12px;
+      .col-label {
         font-size: 28px;
         color: var(--muted);
+        margin-bottom: 20px;
       }
-      .tank {
-        position: absolute;
-        left: 120px;
-        right: 120px;
-        bottom: 120px;
-        height: 420px;
-        border: 1px solid var(--line);
+      .col-value {
+        font-family: var(--font-display);
+        font-size: 64px;
+        font-weight: 700;
+        letter-spacing: -0.04em;
+        margin-bottom: 36px;
+      }
+      .track {
+        height: 28px;
+        background: #e8edf4;
         overflow: hidden;
-        background: rgba(255, 255, 255, 0.04);
-        z-index: 2;
       }
-      .water {
-        position: absolute;
-        left: 0;
-        right: 0;
-        bottom: 0;
+      .fill {
         height: 100%;
-        background: linear-gradient(180deg, var(--water) 0%, var(--water-deep) 100%);
-        transform-origin: bottom center;
+        width: 100%;
+        transform-origin: left center;
       }
-      .water-sheen {
-        position: absolute;
-        left: 0;
-        right: 0;
-        top: 0;
-        height: 22px;
-        background: linear-gradient(180deg, rgba(255, 255, 255, 0.35), transparent);
+      .fill-today {
+        background: var(--bar-today);
       }
-      .tank-label {
+      .fill-reform {
+        background: var(--bar-reform);
+      }
+      .folga {
         position: absolute;
-        left: 40px;
-        bottom: 36px;
-        z-index: 1;
+        left: 80px;
+        right: 80px;
+        bottom: 72px;
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 40px;
+        border-top: 2px solid #e2e8f0;
+        padding-top: 40px;
+      }
+      .folga-label {
         font-size: 28px;
-        color: rgba(242, 244, 247, 0.95);
-        font-family: var(--font-mono);
+        color: var(--muted);
+      }
+      .folga-value {
+        font-family: var(--font-display);
+        font-size: 72px;
+        font-weight: 700;
+        letter-spacing: -0.045em;
+        color: var(--drain);
       }
       .inner {
         will-change: transform, opacity, filter;
@@ -144,69 +142,70 @@
       id="root"
       data-composition-id="main"
       data-start="0"
-      data-duration="8"
+      data-duration="9"
       data-width="1920"
       data-height="1080"
-      data-motion-blur="on"
     >
-      <div class="ground-glow" aria-hidden="true"></div>
-      <div class="grid" aria-hidden="true"></div>
+      <div class="sheet" aria-hidden="true"></div>
 
-      <div id="cash" class="clip cash-block" data-start="0" data-duration="8" data-track-index="0">
+      <div id="head" class="clip" data-start="0" data-duration="9" data-track-index="0" style="position:absolute;inset:0">
         <div class="inner">
-          <div class="cash-label">Folga de caixa no mês</div>
-          <div class="cash-stack" style="position: relative; height: 128px">
-            <div id="cash-a" class="cash-value" style="position: absolute; left: 0; top: 0" data-var-text="cashStart">R$ 82.000</div>
-            <div id="cash-b" class="cash-value" style="position: absolute; left: 0; top: 0; opacity: 0">R$ 68.200</div>
-            <div id="cash-c" class="cash-value" style="position: absolute; left: 0; top: 0; opacity: 0">R$ 55.500</div>
+          <div class="title">Impacto no caixa</div>
+          <div class="subtitle">Carga anual estimada — cenário ilustrativo da reforma</div>
+        </div>
+      </div>
+
+      <div id="today" class="clip" data-start="0.4" data-duration="8.6" data-track-index="1" style="position:absolute;left:176px;top:300px;width:760px">
+        <div class="inner">
+          <div class="col-label">Hoje</div>
+          <div class="col-value" data-var-text="today">R$ 156 mil</div>
+          <div class="track">
+            <div id="bar-today" class="fill fill-today"></div>
           </div>
         </div>
       </div>
 
-      <div id="delta" class="clip delta-block" data-start="2.2" data-duration="5.8" data-track-index="1">
+      <div id="reform" class="clip" data-start="1.1" data-duration="7.9" data-track-index="1" style="position:absolute;left:1000px;top:300px;width:760px">
         <div class="inner">
-          <div class="delta-value" data-var-text="cashDelta">−R$ 26.500</div>
-          <div class="delta-note">após IBS/CBS + split</div>
+          <div class="col-label">Reforma (IBS + CBS)</div>
+          <div class="col-value" data-var-text="reform">R$ 182 mil</div>
+          <div class="track">
+            <div id="bar-reform" class="fill fill-reform"></div>
+          </div>
         </div>
       </div>
 
-      <div id="tank" class="clip tank" data-start="0.3" data-duration="7.7" data-track-index="0">
-        <div class="inner" style="position: absolute; inset: 0">
-          <div id="water" class="water">
-            <div class="water-sheen"></div>
-          </div>
-          <div class="tank-label">nível de folga</div>
+      <div id="folga" class="clip" data-start="3.2" data-duration="5.8" data-track-index="2" style="position:absolute;left:176px;right:176px;bottom:152px">
+        <div class="inner folga" style="position:relative;left:0;right:0;bottom:0">
+          <div class="folga-label">Folga de caixa que some no ano</div>
+          <div class="folga-value" data-var-text="folga">−R$ 26 mil</div>
         </div>
       </div>
     </div>
     <script>
       const tl = gsap.timeline({ paused: true });
 
-      gsap.set("#cash .inner", { opacity: 1, filter: "blur(0px)", y: 0 });
-      gsap.set("#tank .inner", { opacity: 0, y: 20 });
-      gsap.set("#water", { scaleY: 0.78, transformOrigin: "50% 100%" });
-      gsap.set("#delta .inner", { opacity: 0, filter: "blur(8px)", y: 12 });
-      gsap.set("#cash-a", { opacity: 1 });
-      gsap.set("#cash-b", { opacity: 0 });
-      gsap.set("#cash-c", { opacity: 0 });
+      gsap.set("#head .inner", { opacity: 1, y: 0, filter: "blur(0px)" });
+      gsap.set("#today .inner", { opacity: 0, y: 18, filter: "blur(6px)" });
+      gsap.set("#reform .inner", { opacity: 0, y: 18, filter: "blur(6px)" });
+      gsap.set("#folga .inner", { opacity: 0, y: 14, filter: "blur(6px)" });
+      gsap.set("#bar-today", { scaleX: 0, transformOrigin: "0% 50%" });
+      gsap.set("#bar-reform", { scaleX: 0, transformOrigin: "0% 50%" });
 
       tl.fromTo(
-        "#cash .inner",
-        { opacity: 1, filter: "blur(4px)", y: 10 },
+        "#head .inner",
+        { opacity: 1, filter: "blur(4px)", y: 8 },
         { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.4, ease: "power4.out" },
         0,
       );
 
-      tl.to("#tank .inner", { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.35);
-      tl.to("#delta .inner", { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.4, ease: "power4.out" }, 2.25);
-      tl.to("#water", { scaleY: 0.4, duration: 2.8, ease: "power2.inOut" }, 2.4);
+      tl.to("#today .inner", { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.45, ease: "power4.out" }, 0.45);
+      tl.to("#bar-today", { scaleX: 0.72, duration: 1.1, ease: "power3.out" }, 0.7);
 
-      tl.to("#cash-a", { opacity: 0, duration: 0.25, ease: "power2.in" }, 3.4);
-      tl.to("#cash-b", { opacity: 1, duration: 0.25, ease: "power2.out" }, 3.4);
-      tl.to("#cash-b", { opacity: 0, duration: 0.25, ease: "power2.in" }, 4.4);
-      tl.to("#cash-c", { opacity: 1, duration: 0.25, ease: "power2.out" }, 4.4);
+      tl.to("#reform .inner", { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.45, ease: "power4.out" }, 1.15);
+      tl.to("#bar-reform", { scaleX: 0.92, duration: 1.2, ease: "power3.out" }, 1.4);
 
-      tl.to("#water", { scaleY: 0.48, duration: 0.85, ease: "power2.out" }, 5.4);
+      tl.to("#folga .inner", { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.45, ease: "power4.out" }, 3.25);
 
       window.__timelines = window.__timelines || {};
       window.__timelines["main"] = tl;

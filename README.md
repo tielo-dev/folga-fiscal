@@ -5,7 +5,7 @@ Micro SaaS para simular o impacto da **reforma tributária brasileira** (IBS + C
 ## O que faz
 
 - Compara a carga atual (PIS, COFINS, ICMS, ISS) com o IVA dual
-- Hero com filme HyperFrames (HTML → MP4) da folga de caixa caindo
+- Hero com filme HyperFrames (comparação Hoje vs Reforma)
 - Freemium: 2026–2027 livres; Pro até 2033 + PDF
 - Planos Livre / Pro / Escritório
 
@@ -20,13 +20,12 @@ Abra [http://localhost:4317](http://localhost:4317).
 
 ## Filme HyperFrames
 
-A composição fica em `video/`. Para editar e re-renderizar:
+Composição em `video/`. Para re-renderizar:
 
 ```bash
 cd video
-# via skill launcher, no projeto:
-# node ../.agents/skills/hyperframes/scripts/plugin-cli.mjs preview --background
-# node ../.agents/skills/hyperframes/scripts/plugin-cli.mjs render --output ../public/folga-waterline.mp4
+node ../.agents/skills/hyperframes/scripts/plugin-cli.mjs check --json
+node ../.agents/skills/hyperframes/scripts/plugin-cli.mjs render --output ../public/folga-waterline.mp4
 ```
 
 ## Aviso
