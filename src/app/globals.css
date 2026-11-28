@@ -68,13 +68,17 @@
   }
 
   body {
-    @apply bg-background text-foreground antialiased;
+    @apply bg-background font-sans text-foreground antialiased;
+    font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
     min-height: 100vh;
   }
 
   html {
-    @apply font-sans;
     scroll-behavior: smooth;
+  }
+
+  .font-heading {
+    font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
   }
 
   @media (prefers-reduced-motion: reduce) {

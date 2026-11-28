@@ -7,7 +7,7 @@ export default function HomePage() {
     <>
       <section className="relative overflow-hidden">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_55%_at_85%_-10%,rgba(47,91,234,0.14),transparent_55%)]" />
-        <div className="relative mx-auto grid min-h-[calc(100svh-4rem)] w-full max-w-6xl items-center gap-10 px-5 py-12 md:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14 lg:py-8">
+        <div className="relative mx-auto grid w-full max-w-6xl items-center gap-10 px-5 py-14 md:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14 lg:py-16">
           <div className="ff-enter max-w-xl">
             <p className="font-heading text-[clamp(2.75rem,7.5vw,5.25rem)] font-bold leading-[0.95] tracking-tight text-ink">
               Folga Fiscal
@@ -74,12 +74,12 @@ export default function HomePage() {
       </section>
 
       <section className="border-t border-border/70 bg-chalk">
-        <div className="mx-auto grid min-h-[70svh] w-full max-w-6xl items-center gap-10 px-5 py-20 md:grid-cols-2 md:px-8">
+        <div className="mx-auto grid w-full max-w-6xl items-end gap-8 px-5 py-16 md:grid-cols-2 md:px-8 md:py-20">
           <h2 className="font-heading text-4xl font-bold leading-[1.05] tracking-tight text-ink md:text-5xl">
             O split muda quando o dinheiro deixa de ser seu.
           </h2>
           <div>
-            <p className="text-5xl font-bold tracking-tight text-drain md:text-6xl">
+            <p className="font-heading text-5xl font-bold tracking-tight text-drain md:text-6xl">
               −R$ 26 mil
             </p>
             <p className="mt-4 max-w-md text-muted-foreground md:text-lg">

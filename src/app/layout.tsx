@@ -32,8 +32,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR" data-type="software">
-      <body className={`${sora.variable} ${manrope.variable} antialiased`}>
+    <html
+      lang="pt-BR"
+      data-type="software"
+      className={`${sora.variable} ${manrope.variable}`}
+    >
+      <body className="font-sans antialiased">
         <SiteHeader />
         <main>{children}</main>
         <SiteFooter />
